@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI
 from pydantic import BaseModel
 
@@ -14,8 +16,7 @@ class Application(BaseModel):
 
 @app.get("/")
 def root():
-    return {"message": "Job application tracker API"}
-
+    return {"message": "DevOps Portfolio API", "environment": os.getenv("APP_ENV", "dev")}
 
 @app.get("/health")
 def health():
