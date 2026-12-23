@@ -1,6 +1,7 @@
 services:
   app:
     build: .
+    image: netanielb/devops-portfolio-app:0.3.0
     ports:
       - "8000:8000"
     environment:
