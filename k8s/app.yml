@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: portfolio
+  template:
+    metadata:
+      labels:
+        app: portfolio
+    spec:
+      containers:
+      - name: app
+        image: netanielb/devops-portfolio-app:0.3.0
+        ports:
+        - containerPort: 8000
+        env:
+        - name: APP_ENV
+          value: staging
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: POSTGRES_PASSWORD
+        - name: DATABASE_URL
+          value: postgresql://portfolio:$(POSTGRES_PASSWORD)@db:5432/portfolio      
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app
+spec:
+  selector:
+    app: portfolio
+  ports:
+  - port: 8000
+    targetPort: 8000
